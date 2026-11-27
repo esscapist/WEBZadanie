@@ -1,7 +1,3 @@
-// Самодельный контрол: Star Rating
-// Работает так: создаём 5 спанов со звёздами.
-// На mouseover подсвечиваем все до наведённой, на mouseout — сбрасываем до текущего значения,
-// на click — устанавливаем значение.
 function createStarRating(container, initialValue = 0, max = 5) {
   let value = initialValue;
   let hover = -1;
@@ -45,12 +41,10 @@ function createStarRating(container, initialValue = 0, max = 5) {
   };
 }
 
-// Инициализация на странице
 const starRoot = document.getElementById('star-root');
 if (starRoot) {
   const rating = createStarRating(starRoot, 0, 5);
   starRoot.addEventListener('rating-change', (e) => {
     console.log('Пользователь поставил оценку:', e.detail.value);
-    // Здесь можно отправить на сервер при необходимости
   });
 }
