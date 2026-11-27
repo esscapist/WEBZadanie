@@ -24,7 +24,6 @@ db.serialize(() => {
     created_at TEXT DEFAULT CURRENT_TIMESTAMP
   )`);
 
-  // Тестовые данные (добавятся только если таблицы пусты)
   db.get(`SELECT COUNT(*) as c FROM news`, (err, row) => {
     if (row && row.c === 0) {
       db.run(`INSERT INTO news (title, content) VALUES
