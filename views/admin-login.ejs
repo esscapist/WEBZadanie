@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+
+<section>
+  <h1>Вход в админку</h1>
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+  <form method="POST" action="/admin/login">
+    <input type="password" name="password" placeholder="Пароль" required>
+    <button type="submit">Войти</button>
+  </form>
+</section>
+
+<%- include('partials/footer') %>

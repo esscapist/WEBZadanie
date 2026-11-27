@@ -1,0 +1,53 @@
+<%- include('partials/header') %>
+
+<section>
+  <h1>Админ-панель</h1>
+  <p><a href="/admin/logout">Выйти</a></p>
+
+  <h2>Новости</h2>
+  <form method="POST" action="/admin/news">
+    <input type="text" name="title" placeholder="Заголовок" required>
+    <textarea name="content" placeholder="Текст" required></textarea>
+    <button type="submit">Добавить</button>
+  </form>
+  <ul>
+    <% news.forEach(n => { %>
+      <li>
+        <strong><%= n.title %></strong>
+        <form method="POST" action="/admin/news/<%= n.id %>/delete" style="display:inline">
+          <button type="submit">Удалить</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+
+  <h2>Галерея</h2>
+  <form method="POST" action="/admin/gallery">
+    <input type="text" name="title" placeholder="Название" required>
+    <input type="url" name="image_url" placeholder="URL картинки" required>
+    <button type="submit">Добавить</button>
+  </form>
+  <ul>
+    <% gallery.forEach(g => { %>
+      <li>
+        <strong><%= g.title %></strong>
+        <form method="POST" action="/admin/gallery/<%= g.id %>/delete" style="display:inline">
+          <button type="submit">Удалить</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+
+  <h2>Сообщения</h2>
+  <% if (messages.length === 0) { %><p>Нет сообщений</p><% } %>
+  <ul>
+    <% messages.forEach(m => { %>
+      <li>
+        <strong><%= m.name %></strong> (<%= m.email %>): <%= m.text %>
+        <small><%= m.created_at %></small>
+      </li>
+    <% }) %>
+  </ul>
+</section>
+
+<%- include('partials/footer') %>

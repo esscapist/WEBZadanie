@@ -1,0 +1,59 @@
+<%- include('partials/header') %>
+
+<section id="about">
+  <h1>О компании</h1>
+  <p>Мы — небольшая команда, занимающаяся веб-разработкой. Делаем сайты, которые работают.</p>
+</section>
+
+<section id="gallery">
+  <h2>Галерея</h2>
+  <div id="gallery-root"></div>
+</section>
+
+<section id="news">
+  <h2>Новости</h2>
+  <% if (news.length === 0) { %>
+    <p>Пока новостей нет.</p>
+  <% } %>
+  <% news.forEach(n => { %>
+    <div class="news-item">
+      <h3><%= n.title %></h3>
+      <small><%= n.created_at %></small>
+      <p><%= n.content %></p>
+    </div>
+  <% }) %>
+</section>
+
+<section id="contact">
+  <h2>Обратная связь</h2>
+  <% if (sent) { %><p class="success">Сообщение отправлено!</p><% } %>
+  <form method="POST" action="/contact">
+    <input type="text" name="name" placeholder="Имя" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <textarea name="text" placeholder="Сообщение" required></textarea>
+    <button type="submit">Отправить</button>
+  </form>
+
+  <h3>Оцените сайт (самодельный контрол):</h3>
+  <div id="star-root"></div>
+</section>
+</main>
+<footer>
+  <nav>
+    <a href="/">Главная</a>
+    <a href="/#about">О нас</a>
+    <a href="/#gallery">Галерея</a>
+    <a href="/#news">Новости</a>
+    <a href="/#contact">Контакты</a>
+  </nav>
+  <p>© 2025 МойСайт. Все права защищены.</p>
+</footer>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="/js/star-rating.js"></script>
+<script type="text/babel" src="/js/gallery.js"></script>
+</body>
+</html>
+
+<%- include('partials/footer') %>
